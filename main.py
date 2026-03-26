@@ -1,0 +1,21 @@
+from controller import HabitController
+from view import HabitView
+controller=HabitController()
+view=HabitView()
+user1=controller.create_user(1,"monika","monika@email.com","pass123")
+habit1=controller.create_habit(101,1,"Exercise","Daily")
+habit2=controller.create_habit(102,1,"Meditation","Weekly")
+controller.mark_complete(101)
+reminder1=controller.add_reminder(201,101,"07:00AM")
+journal1=controller.add_journal(301,101,"Felt energetic","Happy")
+reward1=controller.add_reward(401,101,50)
+view.show_user(user1)
+habits=controller.get_user_habits(1)
+for h in habits:
+    view.show_habit(h)
+view.show_reminder(reminder1)
+view.show_journal(journal1)
+points=controller.get_total_points(101)
+view.show_points(points)
+rate=controller.get_completion_rate(1)
+view.show_rate(rate)
